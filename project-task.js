@@ -33,18 +33,40 @@ const readlineSync = require('readline-sync');
 let animals = [];
 let fees = [];
 function addAnimal(name, fee) {
-    if (!name || fee < 0) {
-        throw new Error("Invalid animal name or adoption fee!");
+    try{
+        if (!name || fee < 0 || !fee) {
+            throw new Error("Invalid animal name or adoption fee!");
+        }
+        else {
+            animals.push(name);
+            fees.push(fee);
+            console.log(`${name} added with a fee of $${fee}.`);
+        }
+    } catch (err) {
+        console.log(`
+            ${err}
+            Check which of your inputs were invalid.
+            Entered Animal Name: ${name}
+            Entered Adoption Fee: ${fee}\n`);
     }
-    animals.push(name);
-    fees.push(fee);
 }
 function getAdoptionFee(animalName) {
     let index = animals.indexOf(animalName);
-    if (index === -1) {
-        throw new Error("Animal not found in records!");
+    try {
+        if (index === -1) {
+            throw new Error("Animal not found in records!");
+        }
+        else {
+            console.log(`${animalName}'s adoption fee is $${fees[animals.indexOf(animalName)]}.`);
+            return fees[index];
+        }
     }
-    return fees[index];
+    catch (err) {
+        console.log(`
+            ${err}
+            The name you entered, ${animalName}, is not valid.
+            Add the name first, or check the spelling.\n`)
+    }
 }
 // Main program
 console.log("Welcome to the Pet Shelter System");
@@ -58,10 +80,11 @@ while (true) {
         let animal = readlineSync.question("Enter the animal's name: ");
         let fee = Number(readlineSync.question("Enter the adoption fee: "));
         addAnimal(animal, fee);
-        console.log(`${animal} added with a fee of $${fee}.`);
+//        console.log(`${animal} added with a fee of $${fee}.`);
     } else if (action === "fee") {
         let animal = readlineSync.question("Enter the animal's name to find its adoption fee: ");
-        console.log(`${animal}'s adoption fee is $${getAdoptionFee(animal)}.`);
+        getAdoptionFee(animal);
+//      console.log(`${animal}'s adoption fee is $${getAdoptionFee(animal)}.`);
     } else {
         console.log("Invalid action. Please choose 'add', 'fee', or 'exit'.");
     }
